@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Get Underway | Maritime English Level 1</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#a4f1dc",
+                        "surface": "#f7f9fb",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#d6e3ff",
+                        "on-secondary-fixed-variant": "#005143",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-container": "#708ab5",
+                        "secondary": "#156a5a",
+                        "tertiary": "#180500",
+                        "on-surface": "#191c1e",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary-container": "#a2efda",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#6c391d",
+                        "on-secondary-container": "#1c6f5e",
+                        "inverse-primary": "#aec7f6",
+                        "surface-tint": "#465f88",
+                        "on-secondary-fixed": "#00201a",
+                        "outline": "#74777f",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "background": "#f7f9fb",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed-dim": "#aec7f6",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-fixed": "#001b3d",
+                        "secondary-fixed-dim": "#89d5c1",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdbcb",
+                        "on-primary-fixed-variant": "#2d476f",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-container": "#002147",
+                        "inverse-surface": "#2d3133",
+                        "on-background": "#191c1e",
+                        "on-tertiary-container": "#b97958",
+                        "tertiary-fixed-dim": "#ffb691",
+                        "primary": "#000a1e",
+                        "outline-variant": "#c4c6cf",
+                        "on-tertiary-fixed": "#341100",
+                        "surface-variant": "#e0e3e5",
+                        "on-surface-variant": "#44474e",
+                        "tertiary-container": "#3d1500",
+                        "surface-container": "#eceef0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Montserrat", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Montserrat', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-nav { background: rgba(247, 249, 251, 0.7); backdrop-filter: blur(20px); }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); }
+
+    /* Modal Styles */
+    .content-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 10000;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .modal-content-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      animation: modalFadeIn 0.3s ease;
+    }
+
+    .modal-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      width: 60px;
+      height: 60px;
+      font-size: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 10001;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-close-btn:hover {
+      background: #c82333;
+      transform: scale(1.1);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-close-btn:active {
+      transform: scale(0.95);
+    }
+
+    .modal-close-btn::after {
+      content: 'Close';
+      position: absolute;
+      left: 70px;
+      white-space: nowrap;
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 16px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .modal-close-btn:hover::after {
+      opacity: 1;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .content-modal {
+        padding: 10px;
+      }
+
+      .modal-close-btn {
+        top: 10px;
+        left: 10px;
+        width: 50px;
+        height: 50px;
+        font-size: 25px;
+      }
+
+      .modal-close-btn::after {
+        font-size: 14px;
+        left: 55px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .modal-close-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 22px;
+      }
+
+      .modal-close-btn::after {
+        font-size: 12px;
+        left: 50px;
+        padding: 4px 8px;
+      }
+    }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Top Navigation Bar -->
+<header class="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl rounded-2xl bg-slate-50/70 dark:bg-slate-950/70 backdrop-blur-xl shadow-[0px_24px_48px_rgba(0,10,30,0.08)] z-50 flex justify-between items-center px-8 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-teal-600 text-2xl" data-icon="anchor">anchor</span>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Get Underway</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-teal-600 dark:text-teal-400 border-b-2 border-teal-500 pb-1 font-semibold text-sm" href="#intro">Intro</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors text-sm font-medium" href="#units">Course Units</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors text-sm font-medium" href="#extras">Extras</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="hidden lg:flex items-center gap-2 bg-gradient-to-br from-primary to-primary-container text-white px-5 py-2.5 rounded-lg text-sm font-semibold active:scale-95 duration-150 ease-in-out">
+                Start Course
+            </button>
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400 cursor-pointer" data-icon="account_circle">account_circle</span>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex items-center pt-24 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="Wide shot of a professional naval vessel patrolling the crystal clear Caribbean coastline at midday with lush tropical green land in distance" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlfimJVjMwQTI9ado3VOyo6WjUU_KFiOMpSLjdV9aV1YFPJWQkhZ4FVC9TT0AWobwbtypCmpv7HMPs0FZjg9yZ5viN2V1hY1FiwEtg3xvatzDysjCgz7-jSNedJ4Z6epUEfDApC0Mx_xVpoGzy7TYyJa2AtE8WrdWGDPNjiTkak0eANK9hstGerPeVdZLVI03Rmomhi-AFXFMWPRkdSxHPl4En9FPfR8kFBl3wrzJtWbHq3rA1zyLjvpG6tByv6gneWXXZj4-DGjmj"/>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/60 to-transparent"></div>
+</div>
+<div class="container mx-auto px-6 relative z-10">
+<div class="max-w-2xl glass-card p-10 rounded-2xl border border-white/20 shadow-2xl">
+<span class="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container text-xs font-bold tracking-widest uppercase rounded mb-6">Naval Academy Exclusive</span>
+<h2 class="text-5xl md:text-6xl font-bold text-primary mb-4 leading-tight">Maritime English Level 1</h2>
+<p class="text-xl text-on-surface-variant mb-8 leading-relaxed font-body">Mission ready starts with being communication ready. Master the standard phrases for safety and efficiency at sea.</p>
+<div class="flex flex-wrap gap-4">
+<a class="bg-gradient-to-br from-primary to-primary-container text-white px-8 py-4 rounded-xl font-bold flex items-center gap-2 hover:shadow-lg transition-all active:scale-95" href="#units">
+                        Learn More
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Video Section -->
+<section class="py-24 bg-surface" id="intro">
+<div class="container mx-auto px-6">
+<div class="flex flex-col md:flex-row gap-16 items-center">
+<div class="w-full md:w-1/2">
+<h3 class="text-3xl font-bold text-primary mb-6">Introduction: What you need to know</h3>
+<p class="text-lg text-on-surface-variant leading-relaxed mb-6">Welcome to the standard for naval communication. This course covers the International Maritime Organization (IMO) Standard Marine Communication Phrases (SMCP) tailored for the Colombian National Navy.</p>
+<div class="flex gap-4 items-center p-4 bg-surface-container rounded-xl border border-outline-variant/10">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="verified_user">verified_user</span>
+<div>
+<p class="font-bold text-sm">Certified Content</p>
+<p class="text-xs text-on-surface-variant">Aligned with STCW international requirements.</p>
+</div>
+</div>
+</div>
+<div class="w-full md:w-1/2 relative">
+<div class="aspect-video bg-primary-container rounded-2xl shadow-2xl overflow-hidden group cursor-pointer border-4 border-white/10">
+<img class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" data-alt="Modern high-tech bridge of a military ship with multiple radar screens and navigational charts glowing in a dark blue light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZ2du0lchH__xtXmVFTqUp0WGJiiwWBGGH64a-a01CxA8Rof6x9upFMRsAxzV4iQg2NQbZw-gFL9YdhNl18aKQ23UtQNE8evpPvouuwK0WsYOoDXVPnxIdEhAZ6YYaICKCEje3HWtki6xIIyBGR5p3Khe0t3dtThMUbqNbXeP_43g5APwCRYhMnehtRyL9oKI40RMd5TAZNMoyQIanDq_02mOOO2gTDsW4EAdM9FuIWgFZBjpDi2jDEIQMbRYjQEGb3cBvgBVNT7dV"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-20 h-20 bg-secondary rounded-full flex items-center justify-center text-white shadow-xl group-hover:scale-110 transition-all">
+<span class="material-symbols-outlined text-4xl" data-icon="play_arrow" data-weight="fill">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-4 left-4 right-4 h-1 bg-white/20 rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-1/3"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Course Units Section -->
+<section class="py-24 bg-surface-container-low" id="units">
+<div class="container mx-auto px-6 text-center mb-16">
+<h3 class="text-4xl font-bold text-primary mb-4">Course Units</h3>
+<div class="w-24 h-1.5 bg-secondary mx-auto rounded-full"></div>
+</div>
+<div class="container mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Unit 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all group border border-outline-variant/10">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Close up of a brass maritime compass on a wooden table with navigational charts" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNL1jIS6_lVefRdw7RQGOO0wnel0rjPkauTccaPN7WiVt6dw8Bi6VBsQK8iyskpEHzkR9xVBZLz7VELgDg81KkfuG_TkYB8bJRR8h79X37RkeX9Oo3nFVQefCkTwpZvHoCIPAeyYGdSoHlLJkB5OoueN_8fAZOVXQrbvnmWYAzSf8J4p0I-uvte2yHZcYzhd8oScfJbcLrLHRBXgLVW81_buaa7Alw_YutCma4saZHJZhcKqvesAWTs9ZDUjH8attiVrP-7g6EEc3B"/>
+</div>
+<div class="p-6">
+<p class="text-secondary text-xs font-bold mb-2 tracking-widest uppercase">Unit 1</p>
+<h4 class="text-xl font-bold text-primary mb-4">Navigational Vocabulary</h4>
+<button onclick="openModal('./unit1_modal.html'); return false;" class="w-full py-3 bg-surface-container border border-outline-variant/30 rounded-lg text-primary font-semibold hover:bg-secondary hover:text-white hover:border-secondary transition-all flex items-center justify-center gap-2">
+                            Enter Unit
+                            <span class="material-symbols-outlined text-sm" data-icon="login">login</span>
+</button>
+</div>
+</div>
+<!-- Unit 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all group border border-outline-variant/10">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Military radio equipment with various dials and buttons in a cockpit environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD20tZhw41vrrwTfPwq0ZOce-MQyrxmIBUH2ZixOpNQEjVIN0htxAw676rxJQpQWWygP47wZi9J5qlufGiUclICNFX2BqFgkYoe5p44vMche5VReg6let_ZfLmwBIM0FcFEXJwRVd0N3um8jm2hQLe0qfetN42WnlIpM_8bvzAV9y4Xc1zh9umy0BnS3lLi9pMMK9vidzoSH0tRUPZDHIFI-tDpGXkd_vH9Q9pvNjknl7sfFdAP5KPfnwn-6J8BgE4lLsOnXJ8Ibfcg"/>
+</div>
+<div class="p-6">
+<p class="text-secondary text-xs font-bold mb-2 tracking-widest uppercase">Unit 2</p>
+<h4 class="text-xl font-bold text-primary mb-4">Radio Comms &amp; Phonetics</h4>
+<button class="w-full py-3 bg-surface-container border border-outline-variant/30 rounded-lg text-primary font-semibold hover:bg-secondary hover:text-white hover:border-secondary transition-all flex items-center justify-center gap-2">
+                            Enter Unit
+                            <span class="material-symbols-outlined text-sm" data-icon="login">login</span>
+</button>
+</div>
+</div>
+<!-- Unit 3 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all group border border-outline-variant/10">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Dramatic view of rough sea with high waves and foam crashing against a vessel hull" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLnbBF7cTETdPDs_h6r3L6ASCNg48kHjgRqGnsio3pe5234DpKiE_Zmp17KK5d-3gO03tbvPQ29NM5JgqokyE-axURklwnRWI1mcBdi8jAUR-ldmRdHpWkgrBq9gn61u9sYVR4vvE03YFQp0nCf-10Pq1nWnOWRis0ilsbH93knnsPxaLotKWoYK8fRm64QvkO1-RCev9kPTlS64G3F6qE5PGel8mXAve_Jw8GXeLOZR3jGYTrNL9655wKzV8vmSfaYQnTssgWlGGi"/>
+</div>
+<div class="p-6">
+<p class="text-secondary text-xs font-bold mb-2 tracking-widest uppercase">Unit 3</p>
+<h4 class="text-xl font-bold text-primary mb-4">Meteorology &amp; Sea States</h4>
+<button class="w-full py-3 bg-surface-container border border-outline-variant/30 rounded-lg text-primary font-semibold hover:bg-secondary hover:text-white hover:border-secondary transition-all flex items-center justify-center gap-2">
+                            Enter Unit
+                            <span class="material-symbols-outlined text-sm" data-icon="login">login</span>
+</button>
+</div>
+</div>
+<!-- Unit 4 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all group border border-outline-variant/10">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Helicopter landing on the deck of a naval frigate in the open ocean" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2WEKwc-REzN0aMHQVjV8W0Js9jjlhu7t-nEHWWWN43zg-wJ9iEN-dmv1x3XydXzE3-nTzUoxwOLVmMOGZAlRSp321ppfHpegVMVQLGbrAeMlWiLCSeqiS49-XUB4EHC7VsKlvIbEdI2ES2lKrjQbVpCrmxROiLwm5RXkjBYu6dE4sVaZHhvb0Mn8H-ygCIaWXT_TLE0JWFoK1C1MC5wchpJbYl7Bx85f1fi8TwEkXCu7syHnYZ2rpJc4FfnWQycCUTFOwORssNfwH"/>
+</div>
+<div class="p-6">
+<p class="text-secondary text-xs font-bold mb-2 tracking-widest uppercase">Unit 4</p>
+<h4 class="text-xl font-bold text-primary mb-4">Vessel Operations</h4>
+<button class="w-full py-3 bg-surface-container border border-outline-variant/30 rounded-lg text-primary font-semibold hover:bg-secondary hover:text-white hover:border-secondary transition-all flex items-center justify-center gap-2">
+                            Enter Unit
+                            <span class="material-symbols-outlined text-sm" data-icon="login">login</span>
+</button>
+</div>
+</div>
+<!-- Unit 5 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all group border border-outline-variant/10">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Lifeboats and emergency equipment on the side of a large grey ship" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDybAV1CoEk0xj_TJ8M7gvaU9ihZaOcsncFQyZNBZIXQuqo7-Ak_oPNTI0YWge9Yv7pGvYr93H4Cm4jKj0JK7dZ9ZYpVCyzLrjrmxUbZthaPPrC1df6QQ4iwwYaWzBmHedUmyTD0yk7tfOgJ_adJVDaFxTm2iPKYDiPN0supCxw2DozIeIn_oowhJs4zR3wPwwGZzCU9pY9uWE8U98njN9SQ4iwqs9Ebw-XH6RozhlWXlqLdnvrY0HtO4B-v84vjkI40J31ZsRJnTz1"/>
+</div>
+<div class="p-6">
+<p class="text-secondary text-xs font-bold mb-2 tracking-widest uppercase">Unit 5</p>
+<h4 class="text-xl font-bold text-primary mb-4">Safety &amp; Emergency</h4>
+<button class="w-full py-3 bg-surface-container border border-outline-variant/30 rounded-lg text-primary font-semibold hover:bg-secondary hover:text-white hover:border-secondary transition-all flex items-center justify-center gap-2">
+                            Enter Unit
+                            <span class="material-symbols-outlined text-sm" data-icon="login">login</span>
+</button>
+</div>
+</div>
+<!-- Unit 6 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all group border border-outline-variant/10">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Detail of thick mooring ropes tied to a metal bollard at a shipping dock" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKwYDrptcbs-4e2NT_zFn4EoyQMPRtfvjYcagU6YxhxKLlOdEqI2UPYYMdPdEdIGg32Vy0SDbXonDONKOULJHBC64KTFhgx1FiIiimtQtA9R8suxmFue6KyI-yvpW8-XRVIgIktb4N-P5pPUg40kzLASHr7jh6FlMJNR18QQpdskI2BTBK1DmgTb8rH_4ztBU44JBkqaU_JUqRjP79xdD1nrHmZZY3Mtm-D3ukfv9fFnAOglBAgvIQ6_op540NUCzBC4owbrwzRUtC"/>
+</div>
+<div class="p-6">
+<p class="text-secondary text-xs font-bold mb-2 tracking-widest uppercase">Unit 6</p>
+<h4 class="text-xl font-bold text-primary mb-4">Standard Maneuvering</h4>
+<button class="w-full py-3 bg-surface-container border border-outline-variant/30 rounded-lg text-primary font-semibold hover:bg-secondary hover:text-white hover:border-secondary transition-all flex items-center justify-center gap-2">
+                            Enter Unit
+                            <span class="material-symbols-outlined text-sm" data-icon="login">login</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Extras Section -->
+<section class="py-24 bg-surface" id="extras">
+<div class="container mx-auto px-6 mb-12 flex justify-between items-end">
+<div>
+<h3 class="text-3xl font-bold text-primary mb-2">Extra Resources</h3>
+<p class="text-on-surface-variant">Deepen your knowledge with specialized tools.</p>
+</div>
+<button class="text-secondary font-bold text-sm flex items-center gap-1 hover:underline">
+                View All
+                <span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<div class="container mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Vocabulary Card -->
+<div class="flex items-start gap-5 p-8 bg-surface-container-lowest rounded-2xl border-b-4 border-secondary shadow-[0px_4px_20px_rgba(0,0,0,0.02)]">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="dictionary">dictionary</span>
+</div>
+<div>
+<h4 class="font-bold text-lg mb-2">Vocabulary Builder</h4>
+<p class="text-sm text-on-surface-variant mb-4">Interactive flashcards for over 500 maritime terms.</p>
+<a class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition-colors" href="#">Access Now</a>
+</div>
+</div>
+<!-- Documents Card -->
+<div class="flex items-start gap-5 p-8 bg-surface-container-lowest rounded-2xl border-b-4 border-secondary shadow-[0px_4px_20px_rgba(0,0,0,0.02)]">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<div>
+<h4 class="font-bold text-lg mb-2">Official Documents</h4>
+<p class="text-sm text-on-surface-variant mb-4">Standard reporting templates and IMO manuals.</p>
+<a class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition-colors" href="#">Download PDFs</a>
+</div>
+</div>
+<!-- Sea Maps Card -->
+<div class="flex items-start gap-5 p-8 bg-surface-container-lowest rounded-2xl border-b-4 border-secondary shadow-[0px_4px_20px_rgba(0,0,0,0.02)]">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+</div>
+<div>
+<h4 class="font-bold text-lg mb-2">Sea Maps &amp; Routes</h4>
+<p class="text-sm text-on-surface-variant mb-4">High-resolution charts for navigation practice.</p>
+<a class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition-colors" href="#">View Maps</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full mt-20 border-t border-slate-200/20 bg-slate-100 dark:bg-slate-900">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 py-12 max-w-7xl mx-auto">
+<div class="mb-8 md:mb-0 text-center md:text-left">
+<div class="flex items-center gap-2 justify-center md:justify-start mb-4">
+<span class="material-symbols-outlined text-teal-600" data-icon="anchor">anchor</span>
+<span class="font-bold text-slate-900 dark:text-white">Get Underway</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm">© Copyright 2026 Armada Nacional de Colombia. All rights reserved.</p>
+</div>
+<div class="flex flex-col md:flex-row gap-8 items-center">
+<div class="flex gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-teal-500 transition-colors text-sm font-medium" href="#">Privacy Policy</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-teal-500 transition-colors text-sm font-medium" href="#">Terms of Service</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-teal-500 transition-colors text-sm font-medium" href="#">Contact Support</a>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-teal-500 transition-colors" data-icon="public">public</span>
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-teal-500 transition-colors" data-icon="mail">mail</span>
+</div>
+</div>
+</div>
+</footer>
+
+  <!-- Modal Container -->
+  <div id="contentModal" class="content-modal">
+    <div class="modal-content-container">
+      <button class="modal-close-btn" onclick="closeModal()" title="Close Window">×</button>
+      <iframe id="contentIframe" class="modal-iframe" src="" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <!-- Modal JavaScript -->
+  <script>
+    function openModal(url) {
+      document.getElementById('contentIframe').src = url;
+      document.getElementById('contentModal').style.display = 'block';
+      document.body.classList.add('modal-open');
+      document.addEventListener('keydown', handleEscape);
+      document.getElementById('contentModal').addEventListener('click', closeOnOutside);
+    }
+
+    function closeModal() {
+      document.getElementById('contentModal').style.display = 'none';
+      document.getElementById('contentIframe').src = '';
+      document.body.classList.remove('modal-open');
+      document.removeEventListener('keydown', handleEscape);
+      document.getElementById('contentModal').removeEventListener('click', closeOnOutside);
+    }
+
+    function handleEscape(e) {
+      if (e.key === 'Escape') closeModal();
+    }
+
+    function closeOnOutside(e) {
+      if (e.target.id === 'contentModal') closeModal();
+    }
+  </script>
+</body></html>
